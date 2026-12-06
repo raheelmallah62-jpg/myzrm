@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="sd">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MYZRM - Sindhi Galhaindar AI</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#0f2a1a;color:white;text-align:center}
+.header{background:linear-gradient(#00c853,#00695c);padding:22px}
+.header h1{font-size:44px;margin:0}
+.header p{margin:4px}
+.box{background:white;color:black;margin:12px;border-radius:18px;padding:15px;text-align:left}
+input{width:94%;padding:13px;border-radius:12px;border:1px solid #ccc;font-size:16px}
+button{background:#00c853;color:white;border:0;padding:13px;border-radius:12px;font-size:16px;margin-top:8px;width:100%;cursor:pointer}
+.btn2{background:#00695c}
+#jawab{background:#f1f8e9;padding:14px;border-radius:12px;margin-top:10px;min-height:70px;font-size:17px;line-height:1.6}
+.tag{display:inline-block;background:#e8f5e9;padding:8px 12px;border-radius:20px;margin:4px;cursor:pointer;font-size:14px}
+.chat{max-height:320px;overflow-y:auto}
+.msg{padding:10px;border-radius:12px;margin:6px 0}
+.user{background:#e3f2fd;text-align:right}
+.ai{background:#f1f8e9}
+select{width:100%;padding:10px;border-radius:10px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>💚 MYZRM</h1>
+<h2>Sindhi Galhaindar AI</h2>
+<p>Ustad Sahab Dr Jeean Khan Keerio</p>
+<p>Sindhi • Urdu • English - Bolo Ya Likho</p>
+</div>
+
+<div class="box">
+<h3>🤖 MYZRM - Har Sawal Pucho</h3>
+<select id="lang"><option value="ur">Sindhi / Urdu Me Jawab</option><option value="en">English Me Jawab</option></select>
+<div class="chat" id="chat">
+<div class="msg ai"><b>MYZRM:</b> Salam Bhai! Main MYZRM aahiyan. Bank, Duniya, Karobar, Taleem, Sehat - Je bhi pucho, maan Sindhi me samjhaindus. Bolo ya likho!</div>
+</div>
+<input id="sawal" placeholder="Yahan likho... State Bank kya hai?">
+<button onclick="jawabDo()">📩 Bhejo</button>
+<button class="btn2" onclick="bolo()">🎤 Bol Ke Pucho (Voice)</button>
+<button class="btn2" onclick="speakLast()">🔊 Jawab Suno (Bol Ke Sunao)</button>
+<div id="jawab">Yahan Jawab Aayega...</div>
+<p><b>Jaldi Try Karo:</b></p>
+<span class="tag" onclick="setQ('State Bank kya hai?')">State Bank</span>
+<span class="tag" onclick="setQ('World Bank kya hai?')">World Bank</span>
+<span class="tag" onclick="setQ('Meezan Bank kya hai?')">Meezan Bank</span>
+<span class="tag" onclick="setQ('Dollar kyun mehnga hai?')">Dollar</span>
+<span class="tag" onclick="setQ('Karobar kaise karun?')">Karobar</span>
+<span class="tag" onclick="setQ('Bachat kaisi karun?')">Bachat</span>
+<span class="tag" onclick="setQ('Loan kaisa milega?')">Loan</span>
+<span class="tag" onclick="setQ('Crypto kya hai?')">Crypto</span>
+<span class="tag" onclick="setQ('Taleem kyun zaroori hai?')">Taleem</span>
+<span class="tag" onclick="setQ('Sehat kaise achi rakhen?')">Sehat</span>
+</div>
+
+<script>
+let lastAns = "";
+function setQ(t){document.getElementById('sawal').value=t; jawabDo();}
+
+function getAns(q){
+q=q.toLowerCase();
+let en=document.getElementById('lang').value=='en';
+
+if(q.includes('state bank')||q.includes('central bank')) return en?"State Bank of Pakistan is the central bank. It controls money, interest rate and all banks in Pakistan.":"<b>State Bank Kya Aahe?</b><br>State Bank Pakistan jo Markazi Bank aahe. Hino jo kam aahe paiso sambhalan, Bankan te nazar rakhan, Dollar jo rate set karan ain Mehngai te qaboo rakhan.";
+if(q.includes('world bank')) return en?"World Bank gives loans to poor countries for roads, schools, hospitals.":"<b>World Bank Kya Aahe?</b><br>World Bank Duniya jo wado Bank aahe. Ye Ghareeb Mulkan khay Road, School, Hospital laye Qarzo dindo aahe.";
+if(q.includes('imf')) return en?"IMF helps countries when their economy is in trouble.":"<b>IMF Kya Aahe?</b><br>IMF - International Monetary Fund - Duniya jo fund aahe. Jadeh kenh mulk jo paiso kharab thindo aahe, IMF madad kando aahe.";
+if(q.includes('meezan')||q.includes('islami bank')) return en?"Meezan Bank is Pakistan's biggest Islamic Bank. No interest, profit sharing system.":"<b>Meezan Bank</b><br>Meezan Bank Pakistan jo sab kha wado Islami Bank aahe. Hite Sood nahay, Munafa wari system aahe. Halal Karobar laye behtreen aahe.";
+if(q.includes('hbl')||q.includes('habib')) return en?"HBL is Pakistan's largest bank with branches all over world.":"<b>HBL</b><br>HBL Pakistan jo sab kha wado Bank aahe. Hina joon shakhoon puri duniya me aahin.";
+if(q.includes('ubl')) return en?"UBL is United Bank Limited, famous for branchless banking.":"<b>UBL</b><br>UBL - United Bank - Pakistan jo mashhoor Bank aahe, ATM ain Mobile Banking me tez aahe.";
+if(q.includes('dollar')||q.includes('dolar')) return en?"Dollar becomes expensive when imports increase and exports decrease.":"<b>Dollar Kyun Mehnga Aahe?</b><br>Jadeh asan bahar kha wadhik cheezon ghuranda aahiyun ain bahar ghatt vechanda aahiyun, ta Dollar mehngo thindo aahe. Export wadhayo, Dollar sasto thindo.";
+if(q.includes('bank')) return en?"Bank is a safe place to keep money, get loan, send money.":"<b>Bank Kya Aahe?</b><br>Bank uha jagah aahe jithe tuhinjo paiso mehfooz aahe. Bank Account, Loan, ATM, Mobile Banking, Bachat - sab sahulat dindo aahe.";
+if(q.includes('loan')||q.includes('qarza')||q.includes('qarz')) return en?"For loan you need CNIC, bank account, income proof.":"<b>Loan Kaisa Milando?</b><br>Loan laye CNIC, Bank Account, ain Kamai jo saboot khape. Pehri Nandho Loan watho, waqt te wapas kayo, ta wadho Loan milando.";
+if(q.includes('bachat')||q.includes('saving')) return en?"Save 20% of income first, then spend.":"<b>Bachat Kaisa Kayan?</b><br>Har mahine kamai jo 20% pehri alag rakho. Pehri Bachat, poe Kharcha. Bachat Meezan Bank, Gold, ya Committee me rakho.";
+if(q.includes('karobar')||q.includes('business')||q.includes('dukan')) return en?"Start small, solve a problem, save profit.":"<b>Karobar Kaisa Kayan?</b><br>Karobar nandho kha shuru kayo. Pehri lokan jo maslo samjho. Kirana, Mobile Shop, Online Selling - sab sutha aahin. Munafa jo 50% wapas karobar me lagayo.";
+if(q.includes('crypto')||q.includes('bitcoin')) return en?"Crypto is digital money, high risk, high profit. Start with small amount and learning.":"<b>Crypto Kya Aahe?</b><br>Crypto Digital Paiso aahe - Bitcoin sab kha mashhoor aahe. Hite faido b wado ain nuqsan b wado. Samjhi baghair paiso na lagayo, pehri sikho.";
+if(q.includes('tax')) return en?"Tax is money we pay to government for roads, schools, hospitals.":"<b>Tax Kya Aahe?</b><br>Tax uho paiso aahe jo asan Hukumat khay dinda aahiyun ta Road, School, Hospital bane.";
+if(q.includes('gold')||q.includes('sona')) return en?"Gold is safe investment for long term.":"<b>Gold / Sona</b><br>Sona lambi mudat laye mehfooz Bachat aahe. Jadeh Dollar mehngo thindo aahe, Sona bhi mehngo thindo aahe.";
+if(q.includes('taleem')||q.includes('parhai')||q.includes('school')) return en?"Education is the biggest wealth.":"<b>Taleem Kyun Zaroori Aahe?</b><br>Taleem sab kha wadi dolat aahe. Taleem baghair Karobar, Naukri, Bank - kuch bhi mushkil aahe. Roz thoro parho, zindagi badalbi.";
+if(q.includes('sehat')||q.includes('health')||q.includes('bimari')) return en?"Drink water, walk daily, eat less oil.":"<b>Sehat Kaisa Rakhun?</b><br>Roz pani ghatt me ghatt 8 glass piyo, 30 minute haloo, tail wari cheez ghatt khao, neend puri kayo. Sehat aahe ta sab kuch aahe.";
+if(q.includes('naukri')||q.includes('job')) return en?"Learn skill, make CV, apply online.":"<b>Naukri Kaisa Milandi?</b><br>Naukri laye Skill sikho - Mobile Repair, Computer, Driving, English. CV banao, Rozgar.pk, Indeed te apply kayo.";
+if(q.includes('salam')||q.includes('hello')||q.includes('hi')) return en?"Hello! Ask me anything about banks, business, world.":"<b>Salam Bhai!</b><br>Walaikum Salam! Maan MYZRM aahiyan. Bank, Karobar, Duniya - je bhi pucho, maan hazir aahiyan!";
+if(q.includes('tum')||q.includes('tu kon')||q.includes('tera naam')) return en?"I am MYZRM, made by Raheel Mallah for Sindhi people.":"<b>Maan Kon Aahiyan?</b><br>Maan MYZRM aahiyan - Raheel Mallah thahyo aahe Sindhi awam laye. Ustad Dr Jeean Khan Keerio jo shagird aahiyan.";
+if(q.includes('america')||q.includes('federal')) return en?"Federal Reserve is America's central bank.":"<b>America Jo Bank</b><br>America jo Markazi Bank Federal Reserve aahe. Duniya jo Dollar hino ji wajah sa halando aahe.";
+if(q.includes('england')||q.includes('london')) return en?"Bank of England is UK central bank.":"<b>England Jo Bank</b><br>Bank of England England jo Markazi Bank aahe, 1694 kha halando aache.";
+return en?"Brother, I understood your question about: "+q+". In Sindhi people say - Bank, Karobar, Bachat are keys to success. Ask me about State Bank, World Bank, Loan, Dollar, Karobar - I will explain in detail.":"Bhai, Tuhinjo sawal samjhi wayas: <b>"+q+"</b><br><br>
