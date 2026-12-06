@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MYZRM - Har Bank Ki Maloomat</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#0f2a1a;color:white;text-align:center}
+.header{background:#00c853;padding:20px}
+.header h1{font-size:38px;margin:0}
+.box{background:white;color:black;margin:12px;border-radius:15px;padding:15px;text-align:left}
+input{width:94%;padding:13px;border-radius:10px;border:1px solid #ccc;font-size:16px}
+button{background:#00c853;color:white;border:0;padding:13px;border-radius:10px;font-size:16px;margin-top:8px;width:100%;cursor:pointer}
+#jawab{background:#f1f8e9;padding:14px;border-radius:10px;margin-top:10px;min-height:90px;font-size:17px;line-height:1.6}
+.tag{display:inline-block;background:#e8f5e9;padding:8px 12px;border-radius:20px;margin:4px;cursor:pointer;font-size:14px}
+h3{margin:5px 0}
+</style>
+</head>
+<body>
+<div class="header"><h1>💚 MYZRM</h1><p>Har Bank - Har Microfinance - Account Kese Bane Ga?</p><p>Dr Jeean Khan Keerio</p></div>
+<div class="box">
+<h3>🤖 Sawal Likho</h3>
+<input id="sawal" placeholder="Likho... Meezan Bank me account kese khole?">
+<button onclick="jawabDo()">BHEJO - JAWAB DEKHO</button>
+<div id="jawab">Yahan Jawab Aayega... Pehle TEST dabao</div>
+<p><b>Jaldi Try Karo - Click Karo:</b></p>
+<span class="tag" onclick="setQ('TEST')">👉 TEST - Chal Rahi Hai?</span>
+<span class="tag" onclick="setQ('Meezan Bank me account kese khole?')">Meezan Bank</span>
+<span class="tag" onclick="setQ('HBL me account kese khole?')">HBL</span>
+<span class="tag" onclick="setQ('UBL me account kese khole?')">UBL</span>
+<span class="tag" onclick="setQ('JazzCash account kese bane ga?')">JazzCash</span>
+<span class="tag" onclick="setQ('Easypaisa account kese bane ga?')">Easypaisa</span>
+<span class="tag" onclick="setQ('Khushhali Bank loan kese milega?')">Khushhali Loan</span>
+<span class="tag" onclick="setQ('State Bank kya hai?')">State Bank</span>
+<span class="tag" onclick="setQ('Account kese banta hai?')">Account</span>
+<span class="tag" onclick="setQ('Loan kese milega?')">Loan</span>
+</div>
+<script>
+function setQ(t){document.getElementById('sawal').value=t; jawabDo();}
+function jawabDo(){
+var raw = document.getElementById('sawal').value;
+var box = document.getElementById('jawab');
+if(!raw || raw.trim()==""){box.innerHTML="Bhai pehle sawal likho!"; return;}
+var q = raw.toLowerCase();
+
+if(q.indexOf('test')>-1){box.innerHTML="<b>TEST KAMYAB! ✅</b><br>MYZRM chal rahi hai bhai! Ab koi bhi Bank likh ke bhejo."; return;}
+if(q.indexOf('state')>-1){box.innerHTML="<b>State Bank Kya Hai?</b><br>Pakistan ka Markazi Bank hai. Ye paisa sambhalta hai, Bankon pe nazar rakhta hai, Dollar ka rate set karta hai.<br><b>Note:</b> State Bank me aam admi ka account NAHI banta."; return;}
+if(q.indexOf('meezan')>-1){box.innerHTML="<b>Meezan Bank - Account Kese Bane Ga?</b><br><b>Chahiye:</b> 1. Asli CNIC 2. 500 Rs 3. Mobile Number<br><b>Tareeqa:</b> Qareebi Meezan Branch jao, Form bharo, CNIC ki copy do, 15 minute me account khul jayega.<br><b>Fayda:</b> Sood nahi, Halal Munafa. Asaan Mobile App hai."; return;}
+if(q.indexOf('hbl')>-1 || q.indexOf('habib')>-1){box.innerHTML="<b>HBL - Account Kese Bane Ga?</b><br><b>Chahiye:</b> CNIC, 1000 Rs, Mobile Number<br><b>Tareeqa:</b> HBL Branch jao ya HBL Mobile App se ghar bethay kholo. Asaan Account sirf CNIC pe khul jata hai.<br><b>Fayda:</b> Pakistan ka sab se bara bank, har jagah ATM hai."; return;}
+if(q.indexOf('ubl')>-1){box.innerHTML="<b>UBL - Account Kese Bane Ga?</b><br><b>Chahiye:</b> CNIC, 500-1000 Rs<br><b>Tareeqa:</b> UBL Branch jao, Asaan Account kholo. 20 minute ka kaam hai."; return;}
+if(q.indexOf('mcb')>-1){box.innerHTML="<b>MCB - Account Kese Bane Ga?</b><br><b>Chahiye:</b> CNIC, 1000 Rs<br><b>Tareeqa:</b> MCB Branch jao, Form bharo. MCB Lite App bhi hai."; return;}
+if(q.indexOf('allied')>-1 || q.indexOf('abl')>-1){box.innerHTML="<b>Allied Bank - Account Kese Bane Ga?</b><br><b>Chahiye:</b> CNIC, 1000 Rs<br><b>Tareeqa:</b> Allied Branch jao, Asaan Account kholo. ATM Card usi waqt mil jata hai."; return;}
+if(q.indexOf('alfalah')>-1){box.innerHTML="<b>Bank Alfalah - Account Kese Bane Ga?</b><br><b>Chahiye:</b> CNIC, 1000 Rs<br><b>Tareeqa:</b> Branch ya Alfa App se kholo. Alfa App se ghar bethay khul jata hai."; return;}
+if(q.indexOf('national')>-1 || q.indexOf('nbp')>-1){box.innerHTML="<b>National Bank - Account Kese Bane Ga?</b><br><b>Chahiye:</b> CNIC, 500 Rs<br><b>Tareeqa:</b> NBP Branch jao. Sarkari mulazmeen or Pension ke liye sab se acha hai."; return;}
+if(q.indexOf('jazz')>-1 || q.indexOf('mobilink')>-1){box.innerHTML="<b>JazzCash / Mobilink Microfinance - Account Kese Bane Ga?</b><br><b>Chahiye:</b> Sirf CNIC or Jazz ka Number<br><b>Tareeqa:</b> *786# milao ya JazzCash App download karo, CNIC likho, 2 minute me account ban jayega. Branch jane ki zaroorat nahi.<br><b>Loan:</b> JazzCash se 5000 se 50000 tak loan bhi milta hai App se."; return;}
+if(q.indexOf('easy')>-1 || q.indexOf('telenor')>-1){box.innerHTML="<b>Easypaisa / Telenor Microfinance - Account Kese Bane Ga?</b><br><b>Chahiye:</b> Sirf CNIC or Telenor Number<br><b>Tareeqa:</b> *786# milao ya Easypaisa App kholo, CNIC dalo, account ban gaya.<br><b>Loan:</b> Easypaisa se bhi chota loan milta hai."; return;}
+if(q.indexOf('khushhali')>-1){box.innerHTML="<b>Khushhali Microfinance Bank - Loan Kese Mile Ga?</b><br><b>Chahiye:</b> CNIC, 2 Gawah, Ghar ka pata<br><b>Tareeqa:</b> Khushhali Branch jao. Chota karobar ke liye 20000 se 300000 tak loan milta hai. Auraton ke liye khaas scheme hai."; return;}
+if(q.indexOf('micro')>-1){box.innerHTML="<b>Microfinance Bank Kya Hai?</b><br>Ye chote logon ke liye bank hai. Jinke paas bara paisa nahi, unko chota loan deta hai. Misal: Khushhali, Mobilink, Telenor, First Microfinance.<br><b>Account:</b> Sirf CNIC se khulta hai, 100-500 Rs se."; return;}
+if(q.indexOf('loan')>-1 || q.indexOf('qarz')>-1 || q.indexOf('qarza')>-1){box.innerHTML="<b>Loan Kese Mile Ga?</b><br><b>Bank se:</b> CNIC + Kamai ka saboot + Bank Statement 6 mahine<br><b>Microfinance se:</b> Sirf CNIC + 2 Gawah. Chota loan asani se mil jata hai.<br><b>Tip:</b> Pehle chota loan lo, waqt pe wapas karo, phir bara milega."; return;}
+if(q.indexOf('account')>-1){box.innerHTML="<b>Bank Account Kese Banta Hai?</b><br><b>Har Bank me 3 cheez chahiye:</b><br>1. Asli CNIC<br>2. 500-1000 Rs<br>3. Mobile Number jo tumhare naam pe ho<br><b>2 Tareeqe:</b> 1. Branch ja ke 2. Mobile App se ghar bethay (JazzCash, Easypaisa, HBL, Alfa)<br><b>Asaan Account:</b> Sirf CNIC pe khulta hai, sab se asaan hai."; return;}
+if(q.indexOf('dollar')>-1){box.innerHTML="<b>Dollar Kyun Mehnga Hai?</b><br>Jab hum bahar se zyada cheezen mangwate hain or bahar kam bechte hain, to Dollar mehnga ho jata hai."; return;}
+if(q.indexOf('world')>-1){box.innerHTML="<b>World Bank Kya Hai?</b><br>World Bank Duniya ka bara Bank hai. Ghareeb mulkon ko Road, School, Hospital ke liye Qarza deta hai."; return;}
+box.innerHTML="Tumhara Sawal: <b>"+raw+"</b><br><br>MYZRM ka jawab: Tum <b>Meezan, HBL, UBL, JazzCash, Easypaisa, Khushhali, Loan, Account</b> likh ke bhejo, main tafseel se bata dunga.";
+}
+</script>
+</body>
+  </html>
