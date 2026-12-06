@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MYZRM - Sindhi Galhaindar AI</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#0f2a1a;color:white;text-align:center}
+.header{background:linear-gradient(#00c853,#00695c);padding:25px}
+.header h1{font-size:42px;margin:0}
+.box{background:white;color:black;margin:15px;border-radius:15px;padding:15px;text-align:left}
+input{width:95%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px}
+button{background:#00c853;color:white;border:0;padding:12px 20px;border-radius:10px;font-size:16px;margin-top:10px;width:100%}
+#jawab{background:#f1f8e9;padding:12px;border-radius:10px;margin-top:10px;min-height:50px}
+.tag{display:inline-block;background:#e8f5e9;padding:8px 12px;border-radius:20px;margin:4px}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>💚 MYZRM</h1>
+<h2>Sindhi Galhaindar AI</h2>
+<p>Ustad Sahab Dr Jeean Khan Keerio</p>
+<p>Sindhi • Urdu • English Me Sawal Pucho</p>
+</div>
+<div class="box">
+<h3>🤖 Chat AI - Sawal Likhein</h3>
+<input id="sawal" placeholder="Yahan likho... Bank kya hai?">
+<button onclick="jawabDo()">Bhejo</button>
+<div id="jawab">Salam! Bank, Economics, Bachat, Tax ke bare me pucho, main Sindhi me jawab dunga.</div>
+<p><b>Jaldi Try Karo:</b></p>
+<span class="tag" onclick="setQ('Bank kya hai?')">Bank kya hai?</span>
+<span class="tag" onclick="setQ('Economics kya hai?')">Economics kya hai?</span>
+<span class="tag" onclick="setQ('Bachat kaisi karun?')">Bachat kaisi karun?</span>
+<span class="tag" onclick="setQ('Loan kaisa milega?')">Loan kaisa milega?</span>
+</div>
+<script>
+function setQ(t){document.getElementById('sawal').value=t; jawabDo();}
+function jawabDo(){
+var q=document.getElementById('sawal').value.toLowerCase();
+var j=document.getElementById('jawab');
+if(q.includes('bank')){j.innerHTML="<b>Bank Kya Hai?</b><br>Bank wo jagah hai jahan tu apna paisa mehfooz rakhta hai. Bank tujhe Account, Loan, Kist, Bachat ki sahulat deta hai. NBP, HBL, Meezan, Khushhali Bank mashhoor hain.";}
+else if(q.includes('economic')||q.includes('maeshat')){j.innerHTML="<b>Economics Kya Hai?</b><br>Economics ka matlab hai paisa ka sahi istemal. Kamai, Kharcha, Bachat aur Karobar ko samajhna hi Economics hai.";}
+else if(q.includes('loan')||q.includes('karz')){j.innerHTML="<b>Loan Kaisa Milega?</b><br>Loan ke liye CNIC, Bank Account aur Kamai ka saboot chahiye. Chota Karobar ke liye Khushhali Bank aur Akhuwat behtreen hain.";}
+else if(q.includes('bachat')||q.includes('paisa')){j.innerHTML="<b>Bachat Kaisi Karun?</b><br>Har mahine kamai ka 20% alag rakho. Pehle Bachat, phir Kharcha.";}
+else if(q.includes('tax')){j.innerHTML="<b>Tax Kya Hai?</b><br>Tax wo paisa hai jo hum Hukumat ko dete hain taake Road, School, Hospital bane.";}
+else if(q.includes('salam')||q.includes('hi')){j.innerHTML="Walaikum Salam Bhai! Kya puchna hai? Bank, Economics, Loan likh ke bhejo.";}
+else{j.innerHTML="Bhai, samajh gaya. <b>Bank, Economics, Loan, Bachat, Tax</b> likh ke bhejo, main Sindhi me pura jawab dunga.";}
+}
+</script>
+</body>
+</html>
