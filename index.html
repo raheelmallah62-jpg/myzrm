@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="sd">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MYZRM - Sindhi AI For World</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f0f2f5;margin:0;padding:10px}
+.box{max-width:520px;margin:auto;background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
+.head{background:#075e54;color:#fff;padding:18px;text-align:center}
+.head h1{margin:0;font-size:24px}
+.head p{margin:5px 0 0;font-size:13px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;padding:12px;justify-content:center;background:#e9edef}
+.btns button{background:#fff;border:1px solid #ccc;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:14px}
+#chat{height:360px;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 14px;border-radius:12px;line-height:1.7;font-size:15px;white-space:pre-wrap}
+.user{background:#dcf8c6;align-self:flex-start}
+.ai{background:#fff;border:1px solid #eee;align-self:flex-end}
+.input{display:flex;padding:10px;gap:8px;border-top:1px solid #eee}
+.input input{flex:1;padding:12px;border:1px solid #ddd;border-radius:20px;outline:none;font-size:15px}
+.input button{background:#075e54;color:#fff;border:none;padding:12px 20px;border-radius:20px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="head"><h1>MYZRM 🤖</h1><p>Sindhi AI - Duniya Layi - Raheel Mallah</p></div>
+<div class="btns">
+<button onclick="set('Bank cho zarori ahy?')">Bank cho zarori?</button>
+<button onclick="set('Cricket cho zarori ahy?')">Cricket cho zarori?</button>
+<button onclick="set('Maeeshat jo peo ker ahy?')">Maeeshat jo peo</button>
+<button onclick="set('Sindh ji tareekh budha')">Sindh ji tareekh</button>
+<button onclick="set('Test')">Test</button>
+</div>
+<div id="chat"></div>
+<div class="input">
+<input id="sawal" placeholder="Kuch bhi pucho, Sindhi me jawab milando..." onkeydown="if(event.key==='Enter') bhejo()">
+<button onclick="bhejo()">Mokliyo</button>
+</div>
+</div>
+<script>
+function set(t){document.getElementById('sawal').value=t;bhejo()}
+async function tryAI(prompt){
+let urls=[
+"https://text.pollinations.ai/"+encodeURIComponent(prompt)+"?model=openai",
+"https://text.pollinations.ai/"+encodeURIComponent(prompt)+"?model=mistral",
+"https://text.pollinations.ai/"+encodeURIComponent(prompt)
+];
+for(let u of urls){
+try{
+let r=await fetch(u);
+let t=await r.text();
+if(t && !t.includes("Free limit") && !t.includes("limit reached") && t.length>10) return t;
+}catch(e){}
+}
+return null;
+}
+async function bhejo(){
+let inp=document.getElementById('sawal');
+let s=inp.value.trim(); if(!s) return;
+let chat=document.getElementById('chat');
+chat.innerHTML+=`<div class="msg user">${s}</div>`;
+inp.value="";
+let loadId="load"+Date.now();
+chat.innerHTML+=`<div class="msg ai" id="${loadId}">Sochi rahyo ahyan... ⏳</div>`;
+chat.scrollTop=chat.scrollHeight;
+let prompt="Tu MYZRM aahin, Raheel Mallah jo Sindhi AI Assistant aahin, duniya ji madad layi banayal aahin. RULE: Hamesha SIRF Roman Sindhi me jawab de. Kade bhi Urdu me na de, Kade bhi English me na de, Kade bhi Sindhi script me na de. Agar user Urdu ya English me likhe, tab bhi SIRF Roman Sindhi me jawab de. Jawab sado, saaf, 5-6 lines me de, dunia jo ko bhi sawal ho. Sawal: "+s;
+let ans=await tryAI(prompt);
+if(ans) document.getElementById(loadId).innerText=ans;
+else document.getElementById(loadId).innerText="Ada, thoro sabar kayo, wari koshish kayo. Man tawhan ji madad layi hazir ahyan.";
+chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
