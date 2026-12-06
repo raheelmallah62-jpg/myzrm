@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="sd">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MYZRM - سنڌي AI</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f0f2f5;margin:0;padding:10px;direction:rtl;text-align:right}
+.box{max-width:520px;margin:auto;background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
+.head{background:#075e54;color:#fff;padding:18px;text-align:center}
+.head h1{margin:0;font-size:24px}
+.head p{margin:5px 0 0;font-size:13px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;padding:12px;justify-content:center;background:#e9edef}
+.btns button{background:#fff;border:1px solid #ccc;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:14px}
+#chat{height:340px;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 14px;border-radius:12px;line-height:1.7;font-size:15px;white-space:pre-wrap}
+.user{background:#dcf8c6;align-self:flex-start}
+.ai{background:#fff;border:1px solid #eee;align-self:flex-end}
+.input{display:flex;padding:10px;gap:8px;border-top:1px solid #eee}
+.input input{flex:1;padding:12px;border:1px solid #ddd;border-radius:20px;outline:none;font-size:15px}
+.input button{background:#075e54;color:#fff;border:none;padding:12px 20px;border-radius:20px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="head"><h1>MYZRM 🤖</h1><p>سنڌي AI اسسٽنٽ - دنيا جو ڪو به سوال پڇو - راحيل ملاح پاران</p></div>
+<div class="btns">
+<button onclick="set('بئنڪ ڇو ضروري آھي؟')">بئنڪ ڇو ضروري؟</button>
+<button onclick="set('معيشت جو پيءُ ڪير آھي؟')">معيشت جو پيءُ</button>
+<button onclick="set('سنڌ جي تاريخ ٻڌاءِ')">سنڌ جي تاريخ</button>
+<button onclick="set('ڪرڪيٽ ڇا آھي؟')">ڪرڪيٽ</button>
+<button onclick="set('ٽيسٽ')">ٽيسٽ</button>
+</div>
+<div id="chat"></div>
+<div class="input">
+<input id="sawal" placeholder="دنيا جو ڪو به سوال سنڌي ۾ لکو..." onkeydown="if(event.key==='Enter') bhejo()">
+<button onclick="bhejo()">موڪليو</button>
+</div>
+</div>
+<script>
+function set(t){document.getElementById('sawal').value=t;bhejo()}
+async function bhejo(){
+let inp=document.getElementById('sawal');
+let s=inp.value.trim(); if(!s) return;
+let chat=document.getElementById('chat');
+chat.innerHTML+=`<div class="msg user">${s}</div>`;
+inp.value="";
+let loadId="load"+Date.now();
+chat.innerHTML+=`<div class="msg ai" id="${loadId}">سوچي رھيو آھيان... ⏳</div>`;
+chat.scrollTop=chat.scrollHeight;
+try{
+let prompt = "توھان سنڌي AI اسسٽنٽ آھيو، نالو MYZRM آھي. ھميشہ سادي سنڌي ۾ جواب ڏيو، سنڌي حرفن ۾ (ڪ، ڳ، ڻ، ڄ). سوال: " + s;
+let res = await fetch("https://text.pollinations.ai/" + encodeURIComponent(prompt));
+let ans = await res.text();
+document.getElementById(loadId).innerText = ans;
+}catch(e){
+document.getElementById(loadId).innerText = "ادا، انٽرنيٽ ۾ مسئلو آھي، وري ڪوشش ڪريو. پر مان ھي ٻڌايان ٿو: بئنڪ پئسي کي محفوظ رکڻ لاءِ ضروري آھي، معيشت جو پيءُ ايڊم سمٿ آھي.";
+}
+chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
