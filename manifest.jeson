@@ -1,0 +1,23 @@
+{
+  "name": "MYZRM Sindhi Ai Assistant",
+  "short_name": "MYZRM",
+  "description": "Sindhi AI Assistant - Sindhi me baat karo, Bank, Karobar aur har sawal ka jawab pao",
+  "start_url": "/myzrm/",
+  "display": "standalone",
+  "background_color": "#0B3D2E",
+  "theme_color": "#0B3D2E",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
